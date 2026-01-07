@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jayanti 💛</title>
+
+<!-- Handwriting Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Pacifico', cursive;
+  background: url('https://images.unsplash.com/photo-1508610048659-a06b669e3321') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5a2a2a;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.88);
+  width: 92%;
+  max-width: 420px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+button {
+  font-family: 'Pacifico', cursive;
+  font-size: 20px;
+  padding: 10px 24px;
+  margin: 8px;
+  border: none;
+  border-radius: 30px;
+  background: #ff9aa2;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Envelope */
+.envelope {
+  width: 170px;
+  height: 115px;
+  background: #ffb6c1;
+  margin: 20px auto;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+}
+
+.envelope::before {
+  content: "💛";
+  font-size: 34px;
+  position: absolute;
+  top: 36px;
+  left: 70px;
+}
+
+/* Sunflowers */
+.sunflower {
+  position: fixed;
+  font-size: 28px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <h1>Jayanti 🥺</h1>
+    <p>Baby, can I say something?</p>
+    <button onclick="showStep2()">Yes</button>
+    <button onclick="showStep2()">No</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+    <h1>My Jayanti 💛</h1>
+    <p>
+      Jayanti, you are so pretty, so lovely, and truly one of a kind.<br><br>
+      Your smile makes my days brighter, and your presence makes everything feel right.
+      I want to be with you forever, holding your hand through every moment.
+    </p>
+
+    <div class="envelope" onclick="showStep3()"></div>
+    <p>Tap the pink envelope 💌</p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div id="step3" class="hidden">
+    <h1>My Love 💛</h1>
+    <p>Jayanti, will you love me forever?</p>
+    <button onclick="finalMessage()">Yes</button>
+    <button onclick="finalMessage()">Yes</button>
+  </div>
+
+  <!-- FINAL -->
+  <div id="final" class="hidden">
+    <h1>🌻 Jayanti & Me 🌻</h1>
+    <p>
+      Thank you for choosing me, Jayanti.<br>
+      I promise to love you deeply,<br>
+      care for you endlessly,<br>
+      and choose you every single day 💛
+    </p>
+  </div>
+
+</div>
+
+<script>
+function showStep2() {
+  step1.classList.add('hidden');
+  step2.classList.remove('hidden');
+}
+
+function showStep3() {
+  step2.classList.add('hidden');
+  step3.classList.remove('hidden');
+}
+
+function finalMessage() {
+  step3.classList.add('hidden');
+  final.classList.remove('hidden');
+}
+
+// Sunflowers animation
+for (let i = 0; i < 12; i++) {
+  let flower = document.createElement("div");
+  flower.className = "sunflower";
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (4 + Math.random() * 4) + "s";
+  flower.innerHTML = "🌻";
+  document.body.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
